@@ -109,6 +109,8 @@ with pkgs; [
   zsh-syntax-highlighting
   zsh-you-should-use
   oh-my-zsh
+  chatgpt
+  chatgpt-cli
 
   # tracked on the unstable channel on hosts that provide one
   unstable.bun

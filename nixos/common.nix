@@ -103,7 +103,6 @@ in {
 
   # Enable sound with pipewire.
   # sound.enable = true;
-  nixpkgs.config.pulseaudio = true;
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -143,6 +142,7 @@ in {
     ];
 
   nixpkgs.config.permittedInsecurePackages = [ "electron-19.1.9" ];
+  nixpkgs.config.problems.handlers.timescaledb.broken = "warn";
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
@@ -204,10 +204,10 @@ in {
 
   services.postgresql = {
     enable = true;
-    package = pkgs.postgresql_15;
+    package = pkgs.postgresql_18;
     extensions = [
-      pkgs.postgresql15Packages.timescaledb
-      pkgs.postgresql15Packages.postgis
+      pkgs.postgresql18Packages.timescaledb
+      pkgs.postgresql18Packages.postgis
     ];
     settings.shared_preload_libraries = "timescaledb";
     #dataDir = "/data/postgresql";

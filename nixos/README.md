@@ -127,6 +127,14 @@ Re-run `sudo nixos-rebuild switch` any time after editing
 `configuration.nix`, `common.nix`, or the shared modules -- no need to
 re-run `setup.sh` again (it only needs to run once to set up the symlinks).
 
+To migrate both root `nixos` and `stable` channels to a new release and rebuild:
+
+```bash
+sudo ./nixos/change-channel.sh 26.11
+```
+
+The `nixos-26.11` form is also accepted.
+
 ### NixOS -- nixy-shinso
 
 Minimal host, currently **not** wired up to `common.nix` or the shared

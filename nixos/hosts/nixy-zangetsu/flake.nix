@@ -2,8 +2,8 @@
   description = "A simple NixOS flake";
 
   inputs = {
-    # NixOS official package source, using the nixos-26.05 branch here
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # NixOS official package source, using the nixos-26.11 branch here
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # gotta have my genshin impacted somehow
     aagl.url = "github:ezKEa/aagl-gtk-on-nix";

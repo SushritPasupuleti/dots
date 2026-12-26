@@ -31,7 +31,6 @@ with pkgs; [
   gnomeExtensions.blur-my-shell
   gnomeExtensions.dash-to-panel
   gnomeExtensions.gsconnect
-  gnomeExtensions.pano
   gnomeExtensions.paperwm
   gnomeExtensions.pop-shell
   gnomeExtensions.space-bar
@@ -54,7 +53,6 @@ with pkgs; [
   mosquitto
   mpv
   nautilus
-  nitrogen
   nixfmt
   nodejs_24
   nsis
