@@ -10,7 +10,7 @@ with pkgs; [
   airlift
   argocd
   aws-iam-authenticator
-  awscli2
+  unstable.awscli2
   bat
   biome
   btop
@@ -68,7 +68,7 @@ with pkgs; [
   mqttui
   nil
   nix-direnv
-  nixfmt-classic
+  nixfmt
   nixos-generators
   ocaml
   ocamlformat
@@ -115,5 +115,5 @@ with pkgs; [
   unstable.lazygit
   unstable.starship
   unstable.tree-sitter
-  lazyworktree
+  # unstable.lazyworktree
 ]

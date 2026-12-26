@@ -3,8 +3,8 @@
 {
   description = "MacOS Flake";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs";
-    darwin.url = "github:lnl7/nix-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
     television.url = "github:alexpasmantier/television";
   };
@@ -16,9 +16,20 @@
         pkgs = import nixpkgs {
           system = "aarch64-darwin";
           config.allowUnfree = true;
+          config.problems.handlers = {
+            "fzf.fish".broken = "ignore";
+          };
+          overlays = [
+            (final: prev: {
+              llama-cpp = prev.llama-cpp.overrideAttrs (oldAttrs: {
+                doCheck = false;
+              });
+            })
+          ];
         };
       in pkgs.buildEnv {
         name = "home-packages";
+        pathsToLink = [ "/bin" "/share" "/lib" ];
         paths =
           (import ../../modules/shared-packages.nix { inherit pkgs; })
           ++ (import ../../modules/darwin-packages.nix { inherit pkgs; })

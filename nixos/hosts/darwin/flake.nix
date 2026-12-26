@@ -2,12 +2,11 @@
   description = "My Nix-Darwin configuration";
 
   inputs = {
-    # nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-	nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nix-darwin.url = "github:LnL7/nix-darwin";
+	nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 	home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -29,15 +28,19 @@
 			pkgs.direnv
 			pkgs.glow
 			pkgs.htop
-			pkgs.neofetch
+			pkgs.fastfetch
 			pkgs.starship
         ];
 
-      # Auto upgrade nix package and the daemon service.
-      services.nix-daemon.enable = true;
       # nix.package = pkgs.nix;
       # Necessary for using flakes on this system.
       nix.settings.experimental-features = "nix-command flakes";
+      nixpkgs.config = {
+        allowUnfree = true;
+        problems.handlers = {
+          "fzf.fish".broken = "ignore";
+        };
+      };
       # Create /etc/zshrc that loads the nix-darwin environment.
       programs.zsh.enable = true;  # Enable ZSH
       programs.fish.enable = true;
@@ -46,14 +49,12 @@
       # Used for backwards compatibility, please read the changelog before changing.
       # $ darwin-rebuild changelog
       system.stateVersion = 4;
+      system.primaryUser = "sushritp";
       # The platform the configuration will be used on.
       nixpkgs.hostPlatform = "aarch64-darwin";
 
       users.users.sushritp.home = "/Users/sushritp";
       home-manager.backupFileExtension = "backup";
-      nix.configureBuildUsers = true;
-      nix.useDaemon = true;
-
       system.defaults = {
         # dock.autohide = true;
         # dock.mru-spaces = false;

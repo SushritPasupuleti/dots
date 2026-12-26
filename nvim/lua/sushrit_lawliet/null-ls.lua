@@ -29,7 +29,7 @@ require("null-ls").setup({
         -- require("null-ls").builtins.code_actions.refactoring,
         require("null-ls").builtins.code_actions.shellcheck,
         require("null-ls").builtins.diagnostics.deadnix, -- Nix
-        require("null-ls").builtins.code_actions.statix, -- Nix
+        -- require("null-ls").builtins.code_actions.statix, -- Nix
         require("null-ls").builtins.diagnostics.actionlint,
         require("null-ls").builtins.diagnostics.bandit, -- Python
         require("null-ls").builtins.diagnostics.buf, -- Protobufs

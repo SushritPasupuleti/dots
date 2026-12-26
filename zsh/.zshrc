@@ -65,14 +65,13 @@ plugins=(
     terraform
     aws
     gcloud
-    azure
+    # azure
     npm
     yarn
     node
     deno
     golang
     rust
-    cargo
     python
     pip
     poetry
@@ -451,11 +450,11 @@ if command -v starship &> /dev/null; then
     eval "$(starship init zsh)"
 fi
 
-# Zoxide (better cd)
-if command -v zoxide &> /dev/null; then
-    eval "$(zoxide init zsh)"
-    alias cd='z'
-fi
+# # Zoxide (better cd)
+# if command -v zoxide &> /dev/null; then
+#     eval "$(zoxide init zsh)"
+#     alias cd='z'
+# fi
 
 # direnv
 if command -v direnv &> /dev/null; then
@@ -520,6 +519,8 @@ weather() {
     curl "wttr.in/${1:-}"
 }
 
+eval "$(fnm env)"
+
 # ============================================================================
 # End of Configuration
 # ============================================================================
@@ -537,3 +538,14 @@ weather() {
 for _f in ${HOME}/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh(N); do
   source $_f; break
 done
+
+# if [ `command -v zoxide` ]; then
+#   eval "$(zoxide init --no-cmd zsh)"
+#   function cd() {
+#     __zoxide_z $@
+#   }
+# fi
+
+# if command -v zoxide >/dev/null 2>&1; then
+#   eval "$(zoxide init zsh)"
+# fi

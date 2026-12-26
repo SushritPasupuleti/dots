@@ -22,9 +22,9 @@
 	pkgs.lazygit
 	pkgs.lazydocker
 	pkgs.delta
-	pkgs.neofetch
+	pkgs.fastfetch
 	pkgs.starship
-	pkgs.nerdfonts
+	pkgs.nerd-fonts.jetbrains-mono
 	# langs
 	pkgs.go
 	pkgs.golangci-lint
@@ -34,8 +34,8 @@
 	pkgs.python311Packages.pip
 	pkgs.pipx
 	pkgs.poetry
-	pkgs.nodejs_18
-	pkgs.elixir_1_15
+	pkgs.nodejs_24
+	pkgs.beamPackages.elixir
 	pkgs.elixir-ls
 	pkgs.ocaml
 	pkgs.opam
@@ -55,9 +55,9 @@
 	pkgs.grpcui
 	# protobuf3_20
 	# nodePackages.eas-cli
-	pkgs.nodePackages.tailwindcss
-	pkgs.nodePackages.pnpm
-	pkgs.nodePackages_latest.eslint
+	pkgs.tailwindcss
+	pkgs.pnpm
+	pkgs.eslint
 	pkgs.bun # <--- use latest
 	pkgs.yarn
 	pkgs.gcc
@@ -79,7 +79,7 @@
 	pkgs.ctags
 	pkgs.gnused
 	pkgs.ripgrep
-	pkgs.nixfmt-classic
+	pkgs.nixfmt
 	pkgs.deadnix
 	pkgs.checkmake
 	pkgs.shellcheck
@@ -184,7 +184,7 @@
   # ZSH Configuration
   programs.zsh = {
     enable = true;
-    initExtra = ''
+    initContent = ''
       # Add any additional configurations here
       export PATH=/run/current-system/sw/bin:$HOME/.nix-profile/bin:$PATH
       if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then

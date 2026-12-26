@@ -2,21 +2,21 @@
 { pkgs }:
 with pkgs; [
   air
-  asitop
+  macpm
   borgbackup
-  dockerfile-language-server-nodejs
-  elixir_1_15
+  dockerfile-language-server
+  beamPackages.elixir
   elixir-ls
   evans
   glab
   kafkactl
   mongosh
-  neofetch
-  nerdfonts
+  fastfetch
+  nerd-fonts.jetbrains-mono
   nixpkgs-fmt
-  nodejs_18
-  nodePackages_latest.eslint
-  nodePackages.tailwindcss
+  nodejs_24
+  eslint
+  tailwindcss
   pgadmin4
   pgcli
   pipx
@@ -26,8 +26,8 @@ with pkgs; [
   snyk
   yq
   zig
-  herdr
-  pi-coding-agent
+  # herdr
+  # pi-coding-agent
   github-copilot-cli
-  opencode
+  # opencode
 ]
